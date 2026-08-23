@@ -59,8 +59,8 @@ I worked as a project officer in S-lab, Nanyang Technological University, Singap
 
 ## Academic Service
 
-**Conference Reviewer** of CVPR, ICCV, ECCV, ACMMM, WACV
+**Conference Reviewer** of CVPR, ICCV, ECCV, ACMMM, WACV, AAAI
 
-**Journal Reviewer** of IEEE TCSVT, Automation in Construction
+**Journal Reviewer** of IEEE TCSVT, Automation in Construction, CVIU
 
 </div>
