@@ -53,20 +53,19 @@
     <p class="archive__item-excerpt" itemprop="description"><p>{{ post.excerpt | markdownify | remove: '<p>' | remove: '</p>' }}<strong><a href="{{ base_path }}{{ post.url }}" rel="permalink"> Read more</a></strong></p></p>
     {% endif %}
     
-    {% if post.citation and post.paperurl and post.codeurl %}
-      <p>Recommended citation: {{ post.citation }}<br /><a href="{{ post.paperurl }}">Paper</a> | <a href="{{ post.codeurl }}">Code</a></p>
-    {% elsif post.paperurl and post.codeurl %}
-      <p><a href="{{ post.paperurl }}">Paper</a> | <a href="{{ post.codeurl }}">Code</a></p>
-    {% elsif post.citation and post.paperurl %}
-      <p>Recommended citation: {{ post.citation }}<br /><a href="{{ post.paperurl }}">Paper</a></p>
-    {% elsif post.citation and post.codeurl %}
-      <p>Recommended citation: {{ post.citation }}<br /><a href="{{ post.codeurl }}">Code</a></p>
-    {% elsif post.citation %}
-      <p>Recommended citation: {{ post.citation }}</p>
-    {% elsif post.paperurl %}
-      <p><a href=" {{ post.paperurl }} ">Paper</a></p>
-    {% elsif post.codeurl %}
-      <p><a href="{{ post.codeurl }}">Code</a></p></p>
+    {% if post.citation or post.paperurl or post.projecturl or post.codeurl %}
+      <p>
+        {% if post.citation %}
+          Recommended citation: {{ post.citation }}{% if post.paperurl or post.projecturl or post.codeurl %}<br />{% endif %}
+        {% endif %}
+        {% if post.paperurl %}<a href="{{ post.paperurl }}">Paper</a>{% endif %}
+        {% if post.projecturl %}
+          {% if post.paperurl %} | {% endif %}<a href="{{ post.projecturl }}">Project</a>
+        {% endif %}
+        {% if post.codeurl %}
+          {% if post.paperurl or post.projecturl %} | {% endif %}<a href="{{ post.codeurl }}">Code</a>
+        {% endif %}
+      </p>
     {% endif %}
 
   </article>
