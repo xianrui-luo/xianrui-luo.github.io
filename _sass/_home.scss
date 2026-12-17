@@ -131,6 +131,11 @@
     scroll-margin-top: calc(#{$masthead-height} + 1rem);
   }
 
+  .honors-list {
+    padding-left: 0;
+    list-style: none;
+  }
+
   .experience-list {
     display: grid;
     gap: 0.55rem;

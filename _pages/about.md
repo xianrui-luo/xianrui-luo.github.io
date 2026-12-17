@@ -93,6 +93,7 @@ I received my bachelor's degree in Automation and my PhD in Artificial Intellige
 * **National Scholarship (Top 1%)**, *Huazhong University of Science and Technology*, 2024
 * **Merit Student (Top 5%)**, *Huazhong University of Science and Technology*, 2016, 2023
 * **Outstanding Graduates**, *Huazhong University of Science and Technology*, 2020, 2025
+{: .honors-list role="list" }
 
 ## Academic Service
 
