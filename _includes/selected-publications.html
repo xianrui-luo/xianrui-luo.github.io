@@ -1,8 +1,10 @@
 <section class="selected-publications" aria-labelledby="selected-publications-title" markdown="0">
   <div class="selected-publications__heading">
     <h2 id="selected-publications-title">Selected Publications</h2>
-    <a href="{{ '/publications/' | relative_url }}">All publications</a>
   </div>
+  {% if site.author.googlescholar %}
+    <p class="selected-publications__sources">You can find all of my articles on <a href="{{ site.author.googlescholar | escape }}">my Google Scholar profile</a>{% if site.author.CV %} or <a href="{{ site.author.CV | escape }}">my CV</a>{% endif %}.</p>
+  {% endif %}
 
   {% for publication in site.publications reversed %}
     {% assign preview = publication.home_preview %}
@@ -15,7 +17,19 @@
 
       <div class="selected-publication__details">
         <h3><a href="{{ publication.url | relative_url }}">{{ publication.title | escape }}</a></h3>
-        <p>{{ publication.author | escape }}</p>
+        <p>
+          {%- assign authors = publication.author | split: ',' -%}
+          {%- for author in authors -%}
+            {%- assign author_credit = author | strip -%}
+            {%- assign author_name = author_credit | split: '*' | first | strip -%}
+            {%- if author_name == site.name -%}
+              <strong>{{ author_name | escape }}</strong>{{ author_credit | remove_first: author_name | escape }}
+            {%- else -%}
+              {{ author_credit | escape }}
+            {%- endif -%}
+            {%- unless forloop.last %}, {% endunless -%}
+          {%- endfor -%}
+        </p>
         <p><cite>{{ publication.venue | escape }}</cite>, {{ publication.date | date: '%Y' }}</p>
         <div class="selected-publication__links">
           {% if publication.paperurl %}<a href="{{ publication.paperurl }}">Paper</a>{% endif %}

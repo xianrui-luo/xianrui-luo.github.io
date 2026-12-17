@@ -23,10 +23,14 @@
       border: 0;
     }
 
-    a,
     button {
       font-size: 0.8rem;
     }
+  }
+
+  .selected-publications__sources {
+    margin: 0.7rem 0 0.2rem;
+    font-size: 0.9rem;
   }
 
   .selected-publication {
@@ -84,7 +88,7 @@
     font-size: 0.8rem;
   }
 
-  .selected-publications__heading a,
+  .selected-publications__sources a,
   .selected-publication__links a,
   .home-news__heading button {
     color: mix(#000, $link-color, 40%);
@@ -121,6 +125,10 @@
     max-height: 9rem;
     overflow-y: auto;
     scrollbar-gutter: stable;
+  }
+
+  #honors-and-awards {
+    scroll-margin-top: calc(#{$masthead-height} + 1rem);
   }
 
   .experience-list {

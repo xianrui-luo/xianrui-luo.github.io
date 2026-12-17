@@ -1,10 +1,7 @@
 # main links links
 main:
-  - title: "Publications"
-    url: /publications/
-
   - title: "Honors and Awards"
-    url: /awards/
+    url: "/#honors-and-awards"
 
   #- title: "Talks"
   #  url: /talks/    
