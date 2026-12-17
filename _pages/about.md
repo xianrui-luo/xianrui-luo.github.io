@@ -9,10 +9,9 @@ redirect_from:
 
 <div class="home-page-content" markdown="1">
 
-I am a postdoctoral researcher (Shuimu Scholar) at Tsinghua University, working with Prof. [Dongping Fang](https://www.civil.tsinghua.edu.cn/cmen/info/1092/1394.htm). I received my bachelor's degree (in Automation) and PhD (in Artificial Intelligence) from the Huazhong University of Science and Technology (Hust), Wuhan, China.
-<!-- I am pursuing a PhD in Artificial Intelligence at Hust, with the Key Laboratory of Image Processing and Intelligent Control. I am advised by Prof. [Zhiguo Cao](https://openreview.net/profile?id=~Zhiguo_Cao1). -->
-For my PhD, I was with the Key Laboratory of Image Processing and Intelligent Control, advised by Prof. [Zhiguo Cao](https://openreview.net/profile?id=~Zhiguo_Cao1).
-I worked as a project officer in S-lab, Nanyang Technological University, Singapore supervised by Prof. [Guosheng Lin](https://guosheng.github.io/). My research interests include multi-modal language models, 3D vision, and construction automation. 
+I am a Shuimu Scholar and postdoctoral researcher at Tsinghua University, working with Prof. [Dongping Fang](https://www.civil.tsinghua.edu.cn/cmen/info/1092/1394.htm). My research focuses on multimodal language models, 3D vision, and construction automation.
+
+I received my bachelor's degree in Automation and my PhD in Artificial Intelligence from Huazhong University of Science and Technology, where I worked with Prof. [Zhiguo Cao](https://openreview.net/profile?id=~Zhiguo_Cao1) at the Key Laboratory of Image Processing and Intelligent Control.
 
 ## Employment
 
@@ -40,7 +39,14 @@ I worked as a project officer in S-lab, Nanyang Technological University, Singap
   </li>
 </ul>
 
-## News
+{% include selected-publications.html %}
+
+<div class="home-news__heading" markdown="0">
+  <h2 id="home-news-title">News</h2>
+  <button id="home-news-toggle" type="button" aria-controls="home-news-list" hidden>Show all news</button>
+</div>
+
+<div class="home-news__list" id="home-news-list" role="region" aria-labelledby="home-news-title" markdown="1">
 
 - [2026-06] One paper published in Advanced Engineering Informatics.
 - [2025-11] Two papers accepted by AAAI 2026.
@@ -56,6 +62,31 @@ I worked as a project officer in S-lab, Nanyang Technological University, Singap
 - [2022-03] One paper accepted by CVPR 2022 as an oral presentation.
 - [2020-07] One paper accepted by ECCV 2020 Workshops.
 - [2020-07] Won Runner-Up Award in "AIM 2020 Challenge on Rendering Realistic Bokeh".
+
+</div>
+
+<script>
+  (() => {
+    const toggle = document.getElementById('home-news-toggle');
+    const news = document.getElementById('home-news-list');
+
+    function setExpanded(expanded) {
+      news.classList.toggle('home-news__list--scroll', !expanded);
+      news.tabIndex = expanded ? -1 : 0;
+      if (!expanded) {
+        news.scrollTop = 0;
+      }
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? 'Show less news' : 'Show all news';
+    }
+
+    setExpanded(false);
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      setExpanded(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+  })();
+</script>
 
 ## Academic Service
 

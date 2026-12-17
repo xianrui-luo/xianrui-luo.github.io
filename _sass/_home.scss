@@ -3,6 +3,126 @@
    ========================================================================== */
 
 .home-page-content {
+  .selected-publications {
+    margin: 1.8rem 0 2.25rem;
+  }
+
+  .selected-publications__heading,
+  .home-news__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid $border-color;
+
+    h2 {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    a,
+    button {
+      font-size: 0.8rem;
+    }
+  }
+
+  .selected-publication {
+    display: grid;
+    align-items: start;
+    gap: 0.8rem 1.15rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid $border-color;
+
+    @include breakpoint($small) {
+      grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr);
+    }
+  }
+
+  .selected-publication__media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: $code-background-color;
+  }
+
+  .selected-publication__details {
+    &:only-child {
+      grid-column: 1 / -1;
+    }
+
+    h3 {
+      margin: 0 0 0.3rem;
+      line-height: 1.35;
+
+      a {
+        color: $darker-gray;
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+          text-decoration: underline;
+        }
+      }
+    }
+
+    p {
+      margin: 0 0 0.2rem;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+  }
+
+  .selected-publication__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    margin-top: 0.4rem;
+    font-size: 0.8rem;
+  }
+
+  .selected-publications__heading a,
+  .selected-publication__links a,
+  .home-news__heading button {
+    color: mix(#000, $link-color, 40%);
+    text-underline-offset: 0.15em;
+  }
+
+  .home-news__heading {
+    margin-top: 1.5rem;
+
+    button {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-family: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  }
+
+  .home-news__list {
+    margin-top: 0.55rem;
+
+    ul {
+      margin: 0;
+      padding-left: 1.3em;
+    }
+
+    li {
+      margin-bottom: 0.3rem;
+    }
+  }
+
+  .home-news__list--scroll {
+    max-height: 9rem;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+  }
+
   .experience-list {
     display: grid;
     gap: 0.55rem;

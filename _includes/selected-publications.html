@@ -1,0 +1,28 @@
+<section class="selected-publications" aria-labelledby="selected-publications-title" markdown="0">
+  <div class="selected-publications__heading">
+    <h2 id="selected-publications-title">Selected Publications</h2>
+    <a href="{{ '/publications/' | relative_url }}">All publications</a>
+  </div>
+
+  {% for publication in site.publications reversed %}
+    {% assign preview = publication.home_preview %}
+    <article class="selected-publication">
+      {% if preview.video %}
+        <video class="selected-publication__media" src="{{ preview.video | relative_url }}"{% if preview.image %} poster="{{ preview.image | relative_url }}"{% endif %} aria-label="{{ preview.alt | escape }}" autoplay muted loop playsinline controls></video>
+      {% elsif preview.image %}
+        <img class="selected-publication__media" src="{{ preview.image | relative_url }}" alt="{{ preview.alt | escape }}" loading="lazy" decoding="async">
+      {% endif %}
+
+      <div class="selected-publication__details">
+        <h3><a href="{{ publication.url | relative_url }}">{{ publication.title | escape }}</a></h3>
+        <p>{{ publication.author | escape }}</p>
+        <p><cite>{{ publication.venue | escape }}</cite>, {{ publication.date | date: '%Y' }}</p>
+        <div class="selected-publication__links">
+          {% if publication.paperurl %}<a href="{{ publication.paperurl }}">Paper</a>{% endif %}
+          {% if publication.projecturl %}<a href="{{ publication.projecturl }}">Project</a>{% endif %}
+          {% if publication.codeurl %}<a href="{{ publication.codeurl }}">Code</a>{% endif %}
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+</section>
